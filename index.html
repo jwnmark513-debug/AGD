@@ -3,583 +3,882 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عقد استثمار - توقيع إلكتروني</title>
-    <!-- الخطوط والمكتبات -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <title>عقد مضاربة (استثمار) - النسخة النهائية</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Cairo', 'Tahoma', sans-serif;
-            background: #f4f7fa;
-            margin: 0;
-            padding: 30px;
-            direction: rtl;
-            color: #1e2b3c;
-        }
-        .contract-container {
-            max-width: 950px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 40px 45px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            border: 1px solid #e6edf4;
-        }
-        h1 {
-            text-align: center;
-            font-size: 28px;
-            font-weight: 800;
-            color: #0a3a5c;
-            margin-top: 0;
-            margin-bottom: 20px;
-            border-bottom: 3px solid #0a3a5c;
-            padding-bottom: 15px;
-        }
-        h2 {
-            font-size: 20px;
-            font-weight: 700;
-            color: #0a3a5c;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            border-right: 5px solid #2a7faa;
-            padding-right: 15px;
-            background: #f0f6fb;
-            padding: 8px 15px;
-            border-radius: 0 6px 6px 0;
-        }
-        .field {
-            margin: 8px 0;
-            display: flex;
-            align-items: baseline;
-            flex-wrap: wrap;
-        }
-        .field-label {
-            font-weight: 600;
-            min-width: 160px;
-            color: #1f4a6b;
-        }
-        .field-value, .inline-field {
-            border: none;
-            border-bottom: 1px solid #9bb7d0;
-            padding: 0 10px 3px 0;
-            background: transparent;
-            outline: none;
-            font-family: 'Cairo', sans-serif;
-            font-size: 15px;
-        }
-        .field-value {
-            min-width: 200px;
-            flex: 1;
-        }
-        .inline-field {
-            min-width: 120px;
-            display: inline-block;
-        }
-        .clause {
-            margin: 15px 0;
-            padding: 5px 10px;
-            background: #fafcfd;
-            border-radius: 4px;
-        }
-        .clause-number {
-            font-weight: 700;
-            color: #0a3a5c;
-        }
-        /* تنسيق التوقيعات الأصلية */
-        .signature-area {
-            margin-top: 40px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-            border-top: 1px dashed #b0c8da;
-            padding-top: 25px;
-        }
-        .signature-item {
-            min-width: 240px;
-            flex: 1;
-            border: 1px solid #e6edf4;
-            padding: 20px;
-            border-radius: 12px;
-            background: #fefefe;
-        }
-        .signature-item .label {
-            font-weight: 700;
-            font-size: 18px;
-            color: #0a3a5c;
-            margin-bottom: 15px;
-            border-right: 3px solid #2a7faa;
-            padding-right: 10px;
-        }
-        .signature-item .line {
-            border: none;
-            border-bottom: 1px solid #2a7faa;
-            width: 100%;
-            margin-top: 5px;
-            background: transparent;
-            outline: none;
-            font-family: 'Cairo', sans-serif;
-            font-size: 14px;
-            padding: 5px 0;
-        }
-        /* تنسيق التوقيع الإلكتروني المضاف */
-        .electronic-signature {
-            margin-top: 15px;
-            border-top: 1px dotted #cbdae5;
-            padding-top: 10px;
-        }
-        .electronic-signature-label {
-            font-size: 12px;
-            color: #2a7faa;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .signature-display-img {
-            background: #fff;
-            border: 1px solid #e0e7ef;
-            border-radius: 8px;
-            min-height: 65px;
-            padding: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .clear-e-sign {
-            background: none;
-            border: none;
-            color: #c0392b;
-            font-size: 11px;
-            cursor: pointer;
-            margin-top: 5px;
-            text-decoration: underline;
-        }
-        /* الشهود */
-        .witness-section {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-            margin-top: 30px;
-            border-top: 1px solid #dce4ec;
-            padding-top: 20px;
-        }
-        .witness-item {
-            flex: 1;
-            min-width: 200px;
-            background: #fefefe;
-            border: 1px solid #e6edf4;
-            padding: 15px;
-            border-radius: 12px;
-        }
-        /* الزر العام للتوقيع */
-        .global-sign-btn-small {
-            background: #2a7faa;
-            color: white;
-            border: none;
-            padding: 8px 22px;
-            border-radius: 40px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 25px auto 15px;
-            display: inline-block;
-            transition: 0.2s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .global-sign-btn-small:hover {
-            background: #0a5a7a;
-        }
-        /* زر تحميل PDF */
-        .pdf-btn-container {
-            text-align: center;
-            margin: 30px 0 15px;
-        }
-        .pdf-btn {
-            background: #0a3a5c;
-            color: #fff;
-            border: none;
-            padding: 12px 35px;
-            font-size: 18px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-        .pdf-btn:hover {
-            background: #1a5a7c;
-        }
-        /* المودال (النافذة المنبثقة) */
-        .signature-modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background-color: #fff;
-            margin: auto;
-            padding: 25px;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 450px;
-            text-align: center;
-        }
-        .modal-select {
-            width: 100%;
-            padding: 10px;
-            margin: 15px 0;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            font-family: 'Cairo', sans-serif;
+            font-family: 'Noto Sans Arabic', 'Arial', sans-serif;
+            background: #eef2f5;
+            padding: 30px 10px;
+            color: #000;
+            line-height: 2.0;
             font-size: 16px;
         }
-        .signature-canvas {
-            border: 2px solid #2a7faa;
-            border-radius: 12px;
-            background: #fff;
-            width: 100%;
-            height: 200px;
-            cursor: crosshair;
-            margin: 15px 0;
+        .contract-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 45px 50px;
+            border-radius: 4px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            border: 1px solid #d0d5dd;
         }
-        .modal-buttons button {
-            margin: 5px;
-            padding: 8px 20px;
+
+        /* ===== الرأس العلوي (المملكة + رقم العقد) ===== */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .header-right {
+            text-align: right;
+            line-height: 1.8;
+        }
+        .header-right .country {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .header-right .ministry {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .header-right .digital {
+            font-size: 14px;
+            color: #1e3a5f;
+        }
+        .header-left {
+            text-align: left;
+            line-height: 1.8;
+        }
+        .header-left .contract-num {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .header-left .status {
+            font-size: 16px;
+            color: #1a7a3a;
+            font-weight: 600;
+        }
+        .header-left .date {
+            font-size: 14px;
+            color: #333;
+        }
+        .header-left .date input {
+            font-family: inherit;
+            font-size: 14px;
             border: none;
-            border-radius: 30px;
-            cursor: pointer;
+            border-bottom: 2px solid #7a8a9e;
+            background: #fcfcfc;
+            padding: 0 4px;
+            min-width: 140px;
+            color: #000;
         }
-        .btn-save { background: #2a7faa; color: white; }
-        .btn-clear { background: #e0e7ef; color: #1f4a6b; }
-        .btn-close { background: #ccc; }
-        /* إخفاء زر التوقيع عند الطباعة / PDF */
+        .header-left .date input:focus {
+            outline: none;
+            border-bottom: 3px solid #000;
+            background: #f2f6fc;
+        }
+
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 16px;
+            margin-top: 0;
+        }
+        .contract-number {
+            text-align: center;
+            font-size: 18px;
+            background: #f2f5f9;
+            padding: 6px 30px;
+            border-radius: 30px;
+            margin: 10px 0 20px;
+            display: inline-block;
+        }
+        .qr-container { display: flex; justify-content: center; margin: 10px 0 20px; }
+        h2 {
+            font-size: 20px;
+            border-right: 4px solid #000;
+            padding-right: 16px;
+            margin-top: 34px;
+        }
+        h3 {
+            font-size: 17px;
+            border-bottom: 1px solid #d0d5dd;
+            padding-bottom: 6px;
+            margin-top: 24px;
+        }
+        p { margin: 6px 0; text-align: justify; }
+        .divider { border-top: 2px solid #dce1e8; margin: 28px 0; }
+        .important-note {
+            background: #f2f5f9;
+            border-right: 6px solid #000;
+            padding: 16px 24px;
+            border-radius: 4px;
+            margin: 22px 0;
+        }
+        /* ===== الحقول المعدلة لإزالة الفراغات ===== */
+        .editable-field {
+            display: inline;
+            border: none;
+            border-bottom: 2px solid #7a8a9e;
+            padding: 0 4px;
+            margin: 0 2px;
+            background: #fcfcfc;
+            color: #000;
+            font-weight: 600;
+            font-size: 1em;
+            min-width: 60px;
+            width: auto;
+            max-width: 200px;
+            transition: 0.2s;
+            border-radius: 2px;
+            font-family: inherit;
+        }
+        .editable-field:focus {
+            outline: none;
+            border-bottom: 3px solid #000;
+            background: #f2f6fc;
+        }
+        /* استثناء للحقل الطويل (المبلغ بالحروف) */
+        #amount_text {
+            min-width: 100px;
+            max-width: 320px;
+        }
+        /* استثناء لحقول العناوين الطويلة */
+        .field-wide {
+            min-width: 120px;
+            max-width: 300px;
+        }
+
+        /* ===== تنسيق التوقيعات الجديد (الصورة أمام النص) ===== */
+        .signature-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px 50px;
+            justify-content: space-between;
+            margin-top: 34px;
+            border-top: 2px solid #d0d5dd;
+            padding-top: 30px;
+        }
+        .signature-part {
+            flex: 1 1 300px;
+            background: #fafbfc;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e0e5ec;
+        }
+        .signature-part .label {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        /* حاوية التوقيع: صورة + النص في سطر واحد */
+        .signature-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 6px 0;
+        }
+        .signature-row .sig-label {
+            font-weight: 700;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+        /* Canvas (أثناء الرسم) */
+        .canvas-wrapper {
+            display: block;
+            margin-top: 6px;
+        }
+        .signature-canvas {
+            border: 2px dashed #7a8a9e;
+            border-radius: 8px;
+            width: 100%;
+            height: 100px;
+            background: #fff;
+            touch-action: none;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="30" viewBox="0 0 24 30"><circle cx="12" cy="12" r="8" fill="black" opacity="0.3"/><circle cx="12" cy="12" r="4" fill="black"/></svg>') 12 12, auto;
+        }
+        .signature-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .signature-actions button {
+            padding: 4px 16px;
+            border: none;
+            border-radius: 20px;
+            background: #e0e5ec;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .signature-actions button.clear-btn { background: #f8d7da; color: #721c24; }
+        .signature-actions button.save-btn { background: #d4edda; color: #155724; }
+
+        /* التوقيع النهائي (صورة) – تظهر بجانب النص */
+        .signature-final {
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .signature-final img {
+            display: block;
+            max-height: 40px;
+            width: auto;
+            background: transparent;
+        }
+        /* عند الطباعة: إظهار الصورة وإخفاء الـ Canvas */
+        .sig-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .sig-field .sig-label {
+            font-weight: 700;
+        }
+
+        /* ===== الأزرار ===== */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin: 34px 0 12px;
+        }
+        .btn {
+            padding: 12px 36px;
+            border: none;
+            border-radius: 40px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-print { background: #1e2a3a; color: #fff; }
+        .btn-print:hover { background: #0f1824; }
+        .btn-pdf { background: #8a6d0b; color: #fff; }
+        .btn-pdf:hover { background: #6e5509; }
+        .btn-reset { background: #dce1e8; color: #1e2a3a; }
+        .btn-reset:hover { background: #c2cad4; }
+
+        #statusMsg {
+            margin: 20px 0;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+        }
+        .status-success { background: #dff0d8; color: #2d6a4f; border: 1px solid #c3e6cb; }
+        .status-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .flex-row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+
+        /* ===== الطباعة ===== */
+        @page {
+            size: A4;
+            margin: 18mm 15mm 22mm 15mm;
+            @top-center {
+                content: "عقد مضاربة - رقم العقد: " var(--contract-number);
+                font-size: 11pt;
+                color: #333;
+                border-bottom: 1px solid #ccc;
+                padding-bottom: 4px;
+            }
+            @bottom-center {
+                content: "الصفحة " counter(page) " من " counter(pages);
+                font-size: 10pt;
+                color: #555;
+                border-top: 1px solid #ccc;
+                padding-top: 6px;
+            }
+        }
         @media print {
-            .global-sign-btn-small, .clear-e-sign, .signature-modal, .pdf-btn-container {
-                display: none !important;
-            }
-            .electronic-signature {
-                border-top: none;
-                padding-top: 0;
-            }
-            .signature-display-img {
-                border: none;
-                padding: 0;
-            }
+            body { background: #fff; padding: 0; }
+            .contract-container { box-shadow: none; border: none; padding: 20px 25px; }
+            .action-buttons, .btn, #statusMsg, .signature-actions { display: none !important; }
+            .editable-field { border-bottom: 1px solid #333; background: transparent !important; }
+            .canvas-wrapper { display: none !important; }
+            .signature-final { display: flex !important; }
+            .no-print { display: none !important; }
+            .qr-container { display: none; }
         }
     </style>
 </head>
 <body>
 
-<div class="contract-container" id="contractContent">
-    <h1>📄 عقد استثمار في شركة</h1>
+<div class="contract-container" id="contractContainer">
 
-    <div style="text-align:center; margin-bottom:25px;">
-        بتاريخ <input type="text" class="inline-field" placeholder="___ / ___ / ______" style="min-width:150px;" data-save="contract_date"> م تم الاتفاق بين:
+    <!-- ===== الرأس العلوي (بدون خط فاصل) ===== -->
+    <div class="header-top">
+        <div class="header-right">
+            <div class="country">🇸🇦 المملكة العربية السعودية</div>
+            <div class="ministry">وزارة التجارة</div>
+            <div class="digital">التوثيق الرقمي</div>
+        </div>
+        <div class="header-left">
+            <div class="contract-num">رقم العقد: <span id="contractNumberHeader">--</span></div>
+            <div class="status">✓ الحالة: العقد موثق ونشط</div>
+            <div class="date">التاريخ: <input type="date" id="headerDate" value=""></div>
+        </div>
     </div>
 
-    <h2>الطرف الأول (الشركة)</h2>
-    <div class="field"><span class="field-label">اسم الشركة:</span><input type="text" class="field-value" data-save="company_name" placeholder="أدخل اسم الشركة"></div>
-    <div class="field"><span class="field-label">السجل التجاري:</span><input type="text" class="field-value" data-save="commercial_reg" placeholder="السجل التجاري"></div>
-    <div class="field"><span class="field-label">العنوان:</span><input type="text" class="field-value" data-save="company_address" placeholder="العنوان"></div>
-    <div class="field"><span class="field-label">ويمثلها (المدير):</span><input type="text" class="field-value" data-save="company_rep" placeholder="اسم المدير"></div>
+    <h1>عقد استثمار في شركة</h1>
+    <div style="text-align:center;">
+    </div>
+    <div class="qr-container" id="qrCodeContainer"></div>
+    <p style="text-align:center; font-size:18px;"><strong>وفقاً لأحكام نظام المعاملات المدنية السعودي</strong></p>
 
-    <h2>الطرف الثاني (المستثمر)</h2>
-    <div class="field"><span class="field-label">الاسم:</span><input type="text" class="field-value" data-save="investor_name" placeholder="اسم المستثمر"></div>
-    <div class="field"><span class="field-label">رقم الهوية:</span><input type="text" class="field-value" data-save="investor_id" placeholder="رقم الهوية أو السجل"></div>
-    <div class="field"><span class="field-label">العنوان:</span><input type="text" class="field-value" data-save="investor_address" placeholder="العنوان"></div>
+    <p><strong>أُبرم هذا العقد في تاريخ بدء السريان المحدد أدناه، بين كلٍ من:</strong></p>
 
-    <h2>التمهيد</h2>
-    <p>يمتلك الطرف الأول شركة قائمة تمارس نشاط <input type="text" class="inline-field" data-save="business_activity" placeholder="نوع النشاط">، وقد رغب الطرف الثاني في الاستثمار فيها، واتفق الطرفان على ما يلي:</p>
+    <!-- ===== الطرف الأول ===== -->
+    <h3>الطرف الأول (المستثمر)</h3>
+    <div class="flex-row">
+        <span><strong>الاسم الكامل:</strong> <input type="text" class="editable-field field-wide" id="p1_name" placeholder="الاسم الكامل" required></span>
+        <span><strong>الجنسية:</strong> <input type="text" class="editable-field" id="p1_nationality" placeholder="الجنسية"></span>
+    </div>
+    <div class="flex-row">
+        <span><strong>رقم الهوية / الإقامة:</strong> <input type="text" class="editable-field" id="p1_id" placeholder="رقم الهوية" required></span>
+        <span><strong>العنوان:</strong> <input type="text" class="editable-field field-wide" id="p1_address" placeholder="العنوان" style="min-width:150px;"></span>
+    </div>
+    <div class="flex-row">
+        <span><strong>الجوال:</strong> <input type="tel" class="editable-field" id="p1_phone" placeholder="رقم الجوال"></span>
+        <span><strong>البريد الإلكتروني:</strong> <input type="email" class="editable-field" id="p1_email" placeholder="البريد الإلكتروني إن وجد"></span>
+    </div>
 
-    <h2>بنود العقد</h2>
-    <div class="clause"><span class="clause-number">المادة الأولى:</span> مبلغ الاستثمار: يلتزم المستثمر بدفع مبلغ (<input type="text" class="inline-field" data-save="investment_amount" placeholder="المبلغ">) مقابل نسبة (<input type="text" class="inline-field" data-save="ownership_percent1" placeholder="%">) من رأس المال.</div>
-    <div class="clause"><span class="clause-number">المادة الثانية:</span> يصبح المستثمر مالكاً لنسبة (<input type="text" class="inline-field" data-save="ownership_percent2" placeholder="%">) بعد السداد.</div>
-    <div class="clause"><span class="clause-number">المادة الثالثة:</span> استخدام مبلغ الاستثمار في أغراض تجارية مشروعة.</div>
-    <div class="clause"><span class="clause-number">المادة الرابعة:</span> الأرباح والخسائر توزع وتتحمل حسب نسبة الملكية.</div>
-    <div class="clause"><span class="clause-number">المادة الخامسة:</span> الإدارة اليومية تبقى بيد الإدارة الحالية.</div>
-    <div class="clause"><span class="clause-number">المادة السادسة:</span> للمستثمر الاطلاع على القوائم المالية.</div>
-    <div class="clause"><span class="clause-number">المادة السابعة:</span> حق الأولوية في بيع الحصص.</div>
-    <div class="clause"><span class="clause-number">المادة الثامنة:</span> السرية.</div>
-    <div class="clause"><span class="clause-number">المادة التاسعة:</span> إنهاء الاتفاق.</div>
-    <div class="clause"><span class="clause-number">المادة العاشرة:</span> حل النزاعات وديًا أو قضائيًا.</div>
-    <div class="clause"><span class="clause-number">المادة الحادية عشرة:</span> أحكام عامة: العقد ملزم، والتعديلات كتابية.</div>
+    <!-- ===== الطرف الثاني ===== -->
+    <h3>الطرف الثاني (الشركة)</h3>
+    <div class="flex-row">
+        <span><strong>اسم الشركة:</strong> <input type="text" class="editable-field field-wide" id="p2_company" placeholder="الاسم التجاري" required></span>
+        <span><strong>السجل التجاري رقم:</strong> <input type="text" class="editable-field" id="p2_commercial_reg" placeholder="رقم السجل" required></span>
+    </div>
+    <div class="flex-row">
+        <span><strong>الترخيص / السجل:</strong> <input type="text" class="editable-field" id="p2_license" placeholder="رقم الترخيص" style="min-width:120px;"></span>
+        <span><strong>المقر الرئيسي:</strong> <input type="text" class="editable-field field-wide" id="p2_address" placeholder="المقر" style="min-width:150px;"></span>
+    </div>
+    <div class="flex-row">
+        <span><strong>المفوض بالتوقيع (المدير القانوني):</strong> <input type="text" class="editable-field field-wide" id="p2_rep" placeholder="اسم المفوض" required></span>
+        <span><strong>سند التفويض:</strong> <input type="text" class="editable-field" id="p2_rep_doc" placeholder="رقم التفويض/السجل" style="min-width:120px;"></span>
+    </div>
+    <div class="flex-row">
+        <span><strong>جوال الشركة:</strong> <input type="tel" class="editable-field" id="p2_phone" placeholder="الجوال"></span>
+        <span><strong>البريد الإلكتروني:</strong> <input type="email" class="editable-field" id="p2_email" placeholder="البريد الإلكتروني"></span>
+    </div>
 
-    <h2>✍️ التوقيعات</h2>
-    <div class="signature-area">
-        <!-- توقيع الطرف الأول (الشركة) -->
-        <div class="signature-item">
-            <div class="label">الطرف الأول (الشركة)</div>
-            <div><span style="font-weight:400;">الاسم:</span> <input type="text" class="line" data-save="company_signer_name" placeholder="أدخل الاسم"></div>
-            <!-- قسم التوقيع الإلكتروني المرسوم -->
-            <div class="electronic-signature">
-                <div class="electronic-signature-label">✍️ التوقيع الإلكتروني (مرسوم)</div>
-                <div id="eSignCompany" class="signature-display-img"></div>
-                <button type="button" class="clear-e-sign" data-clear="company">مسح التوقيع الإلكتروني</button>
-                <input type="hidden" id="sign_company" value="">
+    <p style="margin-top:20px;">بعد أن أقر الطرفان بأهليتهما النظامية والشرعية للتعاقد، وتراضيا دون إكراه، فقد اتفقا على ما يأتي:</p>
+    <div class="divider"></div>
+
+    <!-- ===== بنود العقد ===== -->
+    <h2>المادة (1) التعريفات</h2>
+    <p><strong>المضاربة:</strong> عقد يدفع بموجبه المستثمر (الطرف الأول) رأس مال للشركة (الطرف الثاني) لاستثماره في نشاط مشروع، على أن يكون الربح بنسبة متفق عليها، والخسارة يتحملها المستثمر ما لم تكن بسبب تعدٍ أو تقصير من الشركة.</p>
+
+    <h2>المادة (2) رأس المال وحساب الاستثمار</h2>
+    <p>1. يدفع الطرف الأول إلى الطرف الثاني مبلغاً قدره <input type="text" class="editable-field" id="amount_num" placeholder="المبلغ بالأرقام" required> ريال سعودي (فقط: <input type="text" class="editable-field" id="amount_text" placeholder="المبلغ بالحروف" required readonly> ريال سعودي).</p>
+    <p>2. يلتزم الطرف الثاني بإيداع هذا المبلغ في <strong>حساب بنكي مستقل</strong> باسم المشروع (رقم الحساب: <input type="text" class="editable-field" id="bank_account" placeholder="رقم الحساب البنكي" style="min-width:150px;">) ويُفصل تماماً عن أموال الشركة الشخصية.</p>
+
+    <h2>المادة (3) مدة العقد وبدء السريان</h2>
+    <div class="flex-row">
+        <span><strong>المدة:</strong> <input type="number" class="editable-field" id="duration_num" placeholder="المدة" style="min-width:60px;" min="1"> <input type="text" class="editable-field" id="duration_unit" placeholder="شهر / سنة" style="min-width:80px;"></span>
+        <span><strong>تاريخ بدء السريان:</strong> <input type="date" class="editable-field" id="start_date" style="min-width:140px;" required></span>
+        <span><strong>تاريخ الانتهاء:</strong> <input type="date" class="editable-field" id="end_date" style="min-width:140px;" required></span>
+    </div>
+    <p>يُجدد تلقائياً ما لم يُخطر أحد الطرفين الآخر قبل <input type="number" class="editable-field" id="notice_days" placeholder="عدد الأيام" style="min-width:60px;" min="1"> يوماً من انتهائه.</p>
+
+    <h2>المادة (4) نشاط الاستثمار</h2>
+    <p>يُستثمر رأس المال حصراً في المجال التالي: <input type="text" class="editable-field" id="business_activity" placeholder="النشاط التجاري" style="min-width:200px; max-width:400px;" required>.</p>
+
+    <h2>المادة (5) توزيع الأرباح والخسائر</h2>
+    <p>1. تُوزع صافي الأرباح المحققة بين الطرفين كالتالي:</p>
+    <ul style="margin-right:30px; list-style-type:disc;">
+        <li>الطرف الأول (المستثمر): <input type="number" class="editable-field" id="profit_p1" placeholder="%" style="min-width:60px;" min="0" max="100"> %.</li>
+        <li>الطرف الثاني (الشركة): <input type="number" class="editable-field" id="profit_p2" placeholder="%" style="min-width:60px;" min="0" max="100"> %.</li>
+    </ul>
+    <p>2. آلية التوزيع: تُوزع الأرباح دورياً (كل <input type="text" class="editable-field" id="profit_period" placeholder="ربع/نصف/سنة" style="min-width:80px;">) خلال <input type="number" class="editable-field" id="profit_days" placeholder="عدد الأيام" style="min-width:60px;" min="1"> يوماً من انتهاء الفترة.</p>
+    <p>3. الخسارة يتحملها الطرف الأول ما لم تكن بسبب تعدٍ أو تقصير من الشركة وعندها يضمن الشركة رأس المال.</p>
+
+    <h2>المادة (6) صلاحيات الشركة ورقابة المُستثمر</h2>
+    <p>الشركة حق الإدارة، وللمستثمر حق الاطلاع والمراجعة الدورية.</p>
+
+    <h2>المادة (7) التزامات الشركة</h2>
+    <ul style="margin-right:30px; list-style-type:disc;">
+        <li>إمساك دفاتر نظامية.</li>
+        <li>عدم خلط الأموال.</li>
+        <li>تقديم تقرير مالي شهري.</li>
+    </ul>
+
+    <h2>المادة (8) الإنهاء والوفاة</h2>
+    <p>لا ينتهي بوفاة الطرف الأول، وينتقل للورثة. يُنهى بالاتفاق أو بانتهاء المدة.</p>
+
+    <h2>المادة (9) فض النزاعات</h2>
+    <p>يُحال النزاع إلى المركز السعودي للتحكيم التجاري، ثم المحاكم السعودية.</p>
+
+    <h2>المادة (10) العموميات</h2>
+    <p>التعديلات كتابية، واللغة العربية معتمدة، وتحرر نسختان.</p>
+
+    <div class="important-note">
+        <strong>🔴 تنبيه قانوني:</strong> هذا العقد معدّ للاسترشاد. لإتمام النفاذية النظامية، يُطبع ويُوقّع يدوياً (أو بتوقيع رقمي معتمد) ويُرفق بالهويات والسجلات التجارية.
+    </div>
+
+    <!-- ===== التوقيعات بتنسيق جديد (الصورة أمام النص) ===== -->
+    <div class="signature-block">
+        <!-- الطرف الأول -->
+        <div class="signature-part">
+            <span class="label">الطرف الأول (المستثمر)</span>
+            <div><strong>الاسم:</strong> <input type="text" class="editable-field" id="sig1_name" placeholder="الاسم" style="width:100%; margin-bottom:6px;"></div>
+            
+            <!-- حقل التوقيع: الصورة + النص في سطر واحد -->
+            <div class="sig-field">
+                <!-- Canvas (أثناء الرسم) -->
+                <div class="canvas-wrapper" id="sig1_canvas_wrapper" style="display:block; width:100%;">
+                    <canvas class="signature-canvas" id="sig1_canvas" width="400" height="100"></canvas>
+                    <div class="signature-actions">
+                        <button class="clear-btn" onclick="clearSignature('sig1')">🧹 مسح</button>
+                        <button class="save-btn" onclick="saveSignature('sig1')">💾 حفظ التوقيع</button>
+                    </div>
+                </div>
+                <!-- التوقيع النهائي (صورة) + النص بجانبه -->
+                <div class="signature-final" id="sig1_final" style="display:none; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="sig-label" style="font-weight:700;">توقيع:</span>
+                    <img id="sig1_img" src="" alt="توقيع الطرف الأول" style="max-height:40px;">
+                </div>
             </div>
+
+            <div style="margin-top:8px;"><strong>التاريخ:</strong> <input type="date" class="editable-field" id="sig1_date" style="width:100%;"></div>
         </div>
 
-        <!-- توقيع الطرف الثاني (المستثمر) -->
-        <div class="signature-item">
-            <div class="label">الطرف الثاني (المستثمر)</div>
-            <div><span style="font-weight:400;">الاسم:</span> <input type="text" class="line" data-save="investor_signer_name" placeholder="أدخل الاسم"></div>
-            <div class="electronic-signature">
-                <div class="electronic-signature-label">✍️ التوقيع الإلكتروني (مرسوم)</div>
-                <div id="eSignInvestor" class="signature-display-img"></div>
-                <button type="button" class="clear-e-sign" data-clear="investor">مسح التوقيع الإلكتروني</button>
-                <input type="hidden" id="sign_investor" value="">
+        <!-- الطرف الثاني -->
+        <div class="signature-part">
+            <span class="label">الطرف الثاني (الشركة)</span>
+            <div><strong>اسم:</strong> <input type="text" class="editable-field" id="sig2_name" placeholder="اسم الشركة" style="width:100%; margin-bottom:6px;"></div>
+            
+            <div class="sig-field">
+                <div class="canvas-wrapper" id="sig2_canvas_wrapper" style="display:block; width:100%;">
+                    <canvas class="signature-canvas" id="sig2_canvas" width="400" height="100"></canvas>
+                    <div class="signature-actions">
+                        <button class="clear-btn" onclick="clearSignature('sig2')">🧹 مسح</button>
+                        <button class="save-btn" onclick="saveSignature('sig2')">💾 حفظ التوقيع</button>
+                    </div>
+                </div>
+                <div class="signature-final" id="sig2_final" style="display:none; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="sig-label" style="font-weight:700;">توقيع:</span>
+                    <img id="sig2_img" src="" alt="توقيع الطرف الثاني" style="max-height:40px;">
+                </div>
             </div>
+
+            <div style="margin-top:8px;"><strong>التاريخ:</strong> <input type="date" class="editable-field" id="sig2_date" style="width:100%;"></div>
         </div>
     </div>
 
-    <!-- الشهود -->
-    <div class="witness-section">
-        <div class="witness-item">
-            <div style="font-weight:700; color:#0a3a5c;">الشاهد الأول</div>
-            <div><span style="font-weight:400;">الاسم:</span> <input type="text" class="line" data-save="witness1_name" placeholder="أدخل الاسم"></div>
-            <div class="electronic-signature">
-                <div class="electronic-signature-label">✍️ التوقيع الإلكتروني</div>
-                <div id="eSignWitness1" class="signature-display-img"></div>
-                <button type="button" class="clear-e-sign" data-clear="witness1">مسح التوقيع الإلكتروني</button>
-                <input type="hidden" id="sign_witness1" value="">
-            </div>
-        </div>
-        <div class="witness-item">
-            <div style="font-weight:700; color:#0a3a5c;">الشاهد الثاني</div>
-            <div><span style="font-weight:400;">الاسم:</span> <input type="text" class="line" data-save="witness2_name" placeholder="أدخل الاسم"></div>
-            <div class="electronic-signature">
-                <div class="electronic-signature-label">✍️ التوقيع الإلكتروني</div>
-                <div id="eSignWitness2" class="signature-display-img"></div>
-                <button type="button" class="clear-e-sign" data-clear="witness2">مسح التوقيع الإلكتروني</button>
-                <input type="hidden" id="sign_witness2" value="">
-            </div>
-        </div>
+    <!-- ===== الأزرار ===== -->
+    <div class="action-buttons">
+        <button class="btn btn-print" onclick="window.print();">🖨️ طباعة رسمية</button>
+        <button class="btn btn-pdf" id="createPdfBtn">📄 تصدير PDF مع الترقيم</button>
+        <button class="btn btn-reset" onclick="resetAll();">🗑️ مسح الكل وإعادة الضبط</button>
     </div>
-    <!-- زر التوقيع الواحد -->
-    <div style="text-align: center;">
-        <button id="globalSignBtn" class="global-sign-btn-small">✍️ التوقيع</button>
-    </div>
-
-    <div style="margin-top: 40px; font-size: 12px; text-align: center; color: #6d8ca5;">
-        <span>حرر هذا العقد من نسختين أصليتين</span>
-    </div>
-</div>
-
-<div class="pdf-btn-container">
-    <button class="pdf-btn" id="downloadContractPDF">📥 تحميل العقد PDF</button>
-</div>
-
-<!-- مودال التوقيع -->
-<div id="signatureModal" class="signature-modal">
-    <div class="modal-content">
-        <h3>✍️ التوقيع الإلكتروني</h3>
-        <select id="signatoryType" class="modal-select">
-            <option value="company">🏢 مدير الشركة</option>
-            <option value="investor">💰 المستثمر</option>
-            <option value="witness1">👁️ الشاهد الأول</option>
-            <option value="witness2">👁️ الشاهد الثاني</option>
-        </select>
-        <canvas id="modalCanvas" class="signature-canvas" width="400" height="200"></canvas>
-        <div class="modal-buttons">
-            <button id="modalClearBtn" class="btn-clear">مسح</button>
-            <button id="modalSaveBtn" class="btn-save">حفظ التوقيع</button>
-            <button id="modalCloseBtn" class="btn-close">إلغاء</button>
-        </div>
-    </div>
+    <div id="statusMsg"></div>
 </div>
 
 <script>
     (function() {
-        // ------------------------------
-        // عناصر المودال والتوقيع
-        // ------------------------------
-        const modal = document.getElementById('signatureModal');
-        const modalCanvas = document.getElementById('modalCanvas');
-        const signatorySelect = document.getElementById('signatoryType');
-        let signaturePad = null;
+        'use strict';
 
-        // تهيئة لوحة الرسم داخل المودال
-        function initModalPad() {
-            if (signaturePad) signaturePad.clear();
-            // ضبط الأبعاد الحقيقية للـ canvas
-            modalCanvas.width = modalCanvas.clientWidth;
-            modalCanvas.height = modalCanvas.clientHeight;
-            signaturePad = new SignaturePad(modalCanvas, {
-                backgroundColor: '#fff',
-                penColor: '#000'
-            });
+        // ============================================================
+        //  1. نظام التوقيع الذكي (Canvas ←→ صورة + النص بجانبه)
+        // ============================================================
+        let activeCanvas = null;
+        let isDrawing = false;
+
+        function getCanvas(id) { return document.getElementById(id + '_canvas'); }
+        function getWrapper(id) { return document.getElementById(id + '_canvas_wrapper'); }
+        function getFinal(id) { return document.getElementById(id + '_final'); }
+        function getImg(id) { return document.getElementById(id + '_img'); }
+
+        function initCanvas(id) {
+            const canvas = getCanvas(id);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            canvas.addEventListener('mousedown', (e) => startDraw(e, id));
+            canvas.addEventListener('mousemove', (e) => draw(e, id));
+            canvas.addEventListener('mouseup', stopDraw);
+            canvas.addEventListener('mouseleave', stopDraw);
+            canvas.addEventListener('touchstart', handleTouch((e) => startDraw(e, id)));
+            canvas.addEventListener('touchmove', handleTouch((e) => draw(e, id)));
+            canvas.addEventListener('touchend', stopDraw);
+
+            restoreSignature(id);
         }
 
-        // عرض صورة التوقيع في المكان المخصص
-        function displaySignature(type, dataURL) {
-            let container = null;
-            if (type === 'company') container = document.getElementById('eSignCompany');
-            else if (type === 'investor') container = document.getElementById('eSignInvestor');
-            else if (type === 'witness1') container = document.getElementById('eSignWitness1');
-            else if (type === 'witness2') container = document.getElementById('eSignWitness2');
-            if (!container) return;
-            container.innerHTML = '';
-            if (dataURL && dataURL !== '') {
-                const img = document.createElement('img');
-                img.src = dataURL;
-                img.style.maxWidth = '100%';
-                img.style.maxHeight = '65px';
-                img.style.objectFit = 'contain';
-                container.appendChild(img);
-            } else {
-                // فارغ
+        function handleTouch(fn) {
+            return function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                if (touch) {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const mouseEvent = new MouseEvent(
+                        e.type === 'touchstart' ? 'mousedown' : 'mousemove',
+                        { clientX: touch.clientX, clientY: touch.clientY }
+                    );
+                    e.currentTarget.dispatchEvent(mouseEvent);
+                }
+            };
+        }
+
+        function getCanvasCoords(canvas, e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            return {
+                x: (e.clientX - rect.left) * scaleX,
+                y: (e.clientY - rect.top) * scaleY
+            };
+        }
+
+        function startDraw(e, id) {
+            const canvas = getCanvas(id);
+            if (!canvas) return;
+            activeCanvas = canvas;
+            isDrawing = true;
+            const ctx = canvas.getContext('2d');
+            const pos = getCanvasCoords(canvas, e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e, id) {
+            if (!isDrawing || !activeCanvas) return;
+            const canvas = activeCanvas;
+            const ctx = canvas.getContext('2d');
+            const pos = getCanvasCoords(canvas, e);
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#000000';
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDraw() {
+            if (isDrawing) {
+                isDrawing = false;
+                activeCanvas = null;
             }
         }
 
-        // حفظ التوقيع لشخص معين
-        function saveSignatureTo(type, dataURL) {
-            const hiddenInput = document.getElementById(`sign_${type}`);
-            if (hiddenInput) hiddenInput.value = dataURL;
-            displaySignature(type, dataURL);
-            saveAllDataToLocal();
-        }
-
-        // مسح توقيع شخص
-        function clearSignature(type) {
-            const hiddenInput = document.getElementById(`sign_${type}`);
-            if (hiddenInput) hiddenInput.value = '';
-            displaySignature(type, '');
-            saveAllDataToLocal();
-        }
-
-        // حفظ كل بيانات العقد (نصوص + توقيعات)
-        function saveAllDataToLocal() {
-            const allData = {};
-            // الحقول النصية التي تحمل data-save
-            document.querySelectorAll('[data-save]').forEach(el => {
-                allData[el.dataset.save] = el.value;
-            });
-            // التوقيعات المخزنة في الحقول المخفية
-            const types = ['company', 'investor', 'witness1', 'witness2'];
-            types.forEach(t => {
-                const val = document.getElementById(`sign_${t}`).value;
-                allData[`sign_${t}`] = val;
-            });
-            localStorage.setItem('contract_full_data', JSON.stringify(allData));
-        }
-
-        // استعادة البيانات المخزنة
-        function loadAllDataFromLocal() {
-            const saved = localStorage.getItem('contract_full_data');
-            if (!saved) return;
-            try {
-                const data = JSON.parse(saved);
-                // استعادة الحقول النصية
-                document.querySelectorAll('[data-save]').forEach(el => {
-                    if (data[el.dataset.save] !== undefined) {
-                        el.value = data[el.dataset.save];
-                    }
-                });
-                // استعادة التوقيعات
-                const types = ['company', 'investor', 'witness1', 'witness2'];
-                types.forEach(t => {
-                    const val = data[`sign_${t}`];
-                    if (val && val !== '') {
-                        const hidden = document.getElementById(`sign_${t}`);
-                        if (hidden) hidden.value = val;
-                        displaySignature(t, val);
-                    }
-                });
-            } catch(e) { console.warn(e); }
-        }
-
-        // ------------------------------
-        // ربط الأحداث
-        // ------------------------------
-        // زر فتح المودال
-        document.getElementById('globalSignBtn').addEventListener('click', () => {
-            modal.style.display = 'flex';
-            initModalPad();
-        });
-
-        // حفظ التوقيع من المودال
-        document.getElementById('modalSaveBtn').addEventListener('click', () => {
-            if (!signaturePad || signaturePad.isEmpty()) {
-                alert('الرجاء رسم التوقيع قبل الحفظ');
+        window.saveSignature = function(id) {
+            const canvas = getCanvas(id);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            let hasDrawing = false;
+            for (let i = 0; i < imageData.data.length; i += 4) {
+                if (imageData.data[i] < 255 || imageData.data[i+1] < 255 || imageData.data[i+2] < 255) {
+                    hasDrawing = true;
+                    break;
+                }
+            }
+            if (!hasDrawing) {
+                setStatus('⚠️ الرجاء رسم التوقيع قبل الحفظ.', 'error');
                 return;
             }
-            const selectedType = signatorySelect.value;
-            const dataURL = signaturePad.toDataURL();
-            saveSignatureTo(selectedType, dataURL);
-            modal.style.display = 'none';
+
+            const dataUrl = canvas.toDataURL('image/png');
+            localStorage.setItem('sig_' + id, dataUrl);
+            
+            const wrapper = getWrapper(id);
+            const finalDiv = getFinal(id);
+            const img = getImg(id);
+            
+            // إخفاء الـ Canvas وإظهار الصورة مع النص
+            wrapper.style.display = 'none';
+            finalDiv.style.display = 'flex'; // لجعل الصورة والنص في سطر واحد
+            img.src = dataUrl;
+            
+            setStatus('✅ تم حفظ توقيع ' + (id === 'sig1' ? 'الطرف الأول' : 'الطرف الثاني') + ' بنجاح.', 'success');
+        };
+
+        function restoreSignature(id) {
+            const saved = localStorage.getItem('sig_' + id);
+            const wrapper = getWrapper(id);
+            const finalDiv = getFinal(id);
+            const img = getImg(id);
+            
+            if (saved) {
+                wrapper.style.display = 'none';
+                finalDiv.style.display = 'flex';
+                img.src = saved;
+            } else {
+                wrapper.style.display = 'block';
+                finalDiv.style.display = 'none';
+                const canvas = getCanvas(id);
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+        }
+
+        window.clearSignature = function(id) {
+            if (!confirm('هل أنت متأكد من مسح التوقيع؟')) return;
+            localStorage.removeItem('sig_' + id);
+            const wrapper = getWrapper(id);
+            const finalDiv = getFinal(id);
+            const canvas = getCanvas(id);
+            wrapper.style.display = 'block';
+            finalDiv.style.display = 'none';
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            setStatus('تم مسح التوقيع.', 'success');
+        };
+
+        window.addEventListener('DOMContentLoaded', function() {
+            initCanvas('sig1');
+            initCanvas('sig2');
         });
 
-        // مسح اللوحة داخل المودال
-        document.getElementById('modalClearBtn').addEventListener('click', () => {
-            if (signaturePad) signaturePad.clear();
+        // ============================================================
+        //  2. تحويل الأرقام إلى كتابة عربية (تلقائي)
+        // ============================================================
+        function numberToArabicWords(num) {
+            if (num === 0) return 'صفر';
+            const units = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+            const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+            const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+            function convertChunk(n) {
+                if (n === 0) return '';
+                let words = '';
+                if (n >= 100) {
+                    words += hundreds[Math.floor(n / 100)] + ' ';
+                    n %= 100;
+                }
+                if (n >= 20) {
+                    words += tens[Math.floor(n / 10)] + ' ';
+                    n %= 10;
+                }
+                if (n >= 1 && n <= 9) {
+                    words += units[n] + ' ';
+                } else if (n === 10) {
+                    words += 'عشرة ';
+                } else if (n >= 11 && n <= 19) {
+                    words += units[n % 10] + ' عشر ';
+                }
+                return words.trim();
+            }
+
+            let parts = [];
+            let numStr = String(num);
+            let groups = [];
+            while (numStr.length > 3) {
+                groups.push(numStr.slice(-3));
+                numStr = numStr.slice(0, -3);
+            }
+            groups.push(numStr);
+            groups.reverse();
+
+            let groupNames = ['', 'ألف', 'مليون', 'مليار', 'تريليون'];
+            let result = '';
+            for (let i = 0; i < groups.length; i++) {
+                let groupVal = parseInt(groups[i], 10);
+                if (groupVal === 0) continue;
+                let chunkWords = convertChunk(groupVal);
+                if (groupVal === 1 && i === 1) {
+                    chunkWords = 'ألف';
+                } else if (groupVal === 2 && i === 1) {
+                    chunkWords = 'ألفان';
+                } else if (groupVal >= 3 && groupVal <= 10 && i === 1) {
+                    chunkWords += ' آلاف';
+                } else if (groupVal > 10 && i === 1) {
+                    chunkWords += ' ألفاً';
+                } else if (i > 0) {
+                    chunkWords += ' ' + groupNames[i];
+                }
+                result += chunkWords + ' ';
+            }
+            return result.trim();
+        }
+
+        document.getElementById('amount_num').addEventListener('input', function(e) {
+            const val = this.value.replace(/[^0-9]/g, '');
+            if (val === '') { document.getElementById('amount_text').value = ''; return; }
+            const num = parseInt(val, 10);
+            if (isNaN(num) || num <= 0) { document.getElementById('amount_text').value = ''; return; }
+            document.getElementById('amount_text').value = numberToArabicWords(num);
         });
 
-        // إغلاق المودال
-        document.getElementById('modalCloseBtn').addEventListener('click', () => {
-            modal.style.display = 'none';
-        });
-        window.addEventListener('click', (e) => {
-            if (e.target === modal) modal.style.display = 'none';
-        });
+        // ============================================================
+        //  3. رقم العقد (تسلسلي يبدأ من 4126376) + التاريخ + QR
+        // ============================================================
+        function generateContractNumber() {
+            let counter = localStorage.getItem('contractCounter');
+            if (!counter) {
+                counter = 4126376;
+            } else {
+                counter = parseInt(counter, 10) + 1;
+            }
+            localStorage.setItem('contractCounter', counter);
+            return 'MUD-' + counter;
+        }
 
-        // أزرار مسح التوقيع الإلكتروني لكل شخص
-        document.querySelectorAll('.clear-e-sign').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const type = btn.getAttribute('data-clear');
-                if (type) clearSignature(type);
+        const contractNumber = generateContractNumber();
+        // تحديث رقم العقد في مكانين: الرأس والمحتوى
+        document.getElementById('contractNumberHeader').textContent = contractNumber;
+        document.getElementById('contractNumber').textContent = contractNumber;
+
+        // تعيين التاريخ الحالي في حقل التاريخ القابل للتعديل
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const todayStr = year + '-' + month + '-' + day;
+        document.getElementById('headerDate').value = todayStr;
+
+        function generateQR() {
+            const container = document.getElementById('qrCodeContainer');
+            container.innerHTML = '';
+            const qrData = 'عقد مضاربة رقم: ' + contractNumber + '، تاريخ: ' + today.toISOString().split('T')[0];
+            new QRCode(container, {
+                text: qrData,
+                width: 120,
+                height: 120,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+        setTimeout(generateQR, 500);
+
+        // ============================================================
+        //  4. حفظ واستعادة الحقول النصية في localStorage
+        // ============================================================
+        function saveAllToLocalStorage() {
+            document.querySelectorAll('.editable-field').forEach(f => localStorage.setItem(f.id, f.value));
+            // حفظ تاريخ الرأس أيضاً
+            const headerDate = document.getElementById('headerDate');
+            if (headerDate) localStorage.setItem('headerDate', headerDate.value);
+        }
+        function restoreAllFromLocalStorage() {
+            document.querySelectorAll('.editable-field').forEach(f => {
+                const saved = localStorage.getItem(f.id);
+                if (saved !== null) f.value = saved;
+            });
+            // استعادة تاريخ الرأس
+            const headerDate = document.getElementById('headerDate');
+            const savedDate = localStorage.getItem('headerDate');
+            if (headerDate && savedDate) headerDate.value = savedDate;
+        }
+        window.addEventListener('DOMContentLoaded', restoreAllFromLocalStorage);
+        document.addEventListener('change', (e) => { if (e.target.classList.contains('editable-field') || e.target.id === 'headerDate') saveAllToLocalStorage(); });
+        document.addEventListener('input', (e) => { if (e.target.classList.contains('editable-field') || e.target.id === 'headerDate') saveAllToLocalStorage(); });
+
+        // ============================================================
+        //  5. دوال مساعدة عامة
+        // ============================================================
+        function setStatus(msg, type) {
+            const el = document.getElementById('statusMsg');
+            el.style.display = 'block';
+            el.textContent = msg;
+            el.className = type === 'success' ? 'status-success' : 'status-error';
+            setTimeout(() => { el.style.display = 'none'; }, 5000);
+        }
+        window.setStatus = setStatus;
+
+        window.resetAll = function() {
+            if (!confirm('مسح كل البيانات والتوقيعات؟')) return;
+            document.querySelectorAll('.editable-field').forEach(f => { f.value = ''; localStorage.removeItem(f.id); });
+            clearSignature('sig1');
+            clearSignature('sig2');
+            localStorage.removeItem('contractCounter');
+            localStorage.removeItem('headerDate');
+            const newNum = generateContractNumber();
+            document.getElementById('contractNumberHeader').textContent = newNum;
+            document.getElementById('contractNumber').textContent = newNum;
+            // إعادة تعيين التاريخ إلى اليوم
+            const today2 = new Date();
+            const y2 = today2.getFullYear();
+            const m2 = String(today2.getMonth() + 1).padStart(2, '0');
+            const d2 = String(today2.getDate()).padStart(2, '0');
+            document.getElementById('headerDate').value = y2 + '-' + m2 + '-' + d2;
+            generateQR();
+            setStatus('تم إعادة الضبط.', 'success');
+        };
+
+        // ============================================================
+        //  6. تصدير PDF مع الترقيم والرأس والتذييل
+        // ============================================================
+        document.getElementById('createPdfBtn').addEventListener('click', function() {
+            setStatus('⏳ جاري تحضير PDF...', '');
+            const element = document.getElementById('contractContainer');
+            const headerText = 'عقد مضاربة - رقم: ' + contractNumber;
+
+            html2canvas(element, {
+                scale: 2.5,
+                useCORS: true,
+                backgroundColor: '#ffffff',
+                logging: false,
+                width: element.scrollWidth,
+                height: element.scrollHeight,
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                const margin = 20;
+                const imgWidth = pdfWidth - 2 * margin;
+                const imgHeight = (canvas.height / canvas.width) * imgWidth;
+                const pageHeight = pdfHeight - 2 * margin;
+                let heightLeft = imgHeight;
+                let position = margin;
+                let pageNum = 1;
+                const totalPages = Math.ceil(imgHeight / pageHeight);
+
+                function addHeaderFooter(pdfDoc, pageNumber, total) {
+                    pdfDoc.setFontSize(10);
+                    pdfDoc.setTextColor(60);
+                    pdfDoc.text(headerText, margin, 12);
+                    pdfDoc.line(margin, 14, pdfWidth - margin, 14);
+                    pdfDoc.text('الصفحة ' + pageNumber + ' من ' + total, pdfWidth - margin - 30, pdfHeight - 6);
+                    pdfDoc.line(margin, pdfHeight - 10, pdfWidth - margin, pdfHeight - 10);
+                }
+
+                while (heightLeft > 0) {
+                    pdf.addPage();
+                    addHeaderFooter(pdf, pageNum, totalPages);
+                    pdf.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                    position -= pageHeight;
+                    pageNum++;
+                }
+
+                pdf.save('عقد_مضاربة_متكامل.pdf');
+                setStatus('✅ تم تصدير PDF مع الترقيم.', 'success');
+            }).catch(e => {
+                setStatus('❌ خطأ: ' + e.message, 'error');
             });
         });
 
-        // حفظ النصوص عند التغيير
-        document.querySelectorAll('[data-save]').forEach(input => {
-            input.addEventListener('input', saveAllDataToLocal);
-        });
-
-        // ------------------------------
-        // تحميل PDF باستخدام html2pdf
-        // ------------------------------
-        document.getElementById('downloadContractPDF').addEventListener('click', function() {
-            const element = document.getElementById('contractContent');
-            const btn = this;
-            btn.disabled = true;
-            btn.textContent = '⏳ جاري التحميل...';
-
-            const companyName = document.querySelector('[data-save="company_name"]')?.value.trim() || '';
-            let filename = companyName ? `عقد_استثمار_${companyName}.pdf` : 'عقد_استثمار.pdf';
-
-            const opt = {
-                margin: [10, 10, 10, 10],
-                filename: filename,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, letterRendering: true },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['avoid-all', 'css'] }
-            };
-
-            html2pdf().set(opt).from(element).save().then(() => {
-                btn.disabled = false;
-                btn.textContent = '📥 تحميل العقد PDF';
-            }).catch(err => {
-                console.error('PDF error:', err);
-                btn.disabled = false;
-                btn.textContent = '📥 تحميل العقد PDF';
-                alert('حدث خطأ أثناء إنشاء PDF. تأكد من اتصال الإنترنت والمكتبات.');
-            });
-        });
-
-        // ------------------------------
-        // تحميل البيانات المخزنة عند بدء التشغيل
-        // ------------------------------
-        loadAllDataFromLocal();
     })();
 </script>
 </body>
